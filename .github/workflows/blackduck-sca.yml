@@ -23,26 +23,7 @@ jobs:
       env:
         DETECT_PROJECT_NAME: ${{ github.event.repository.name }}
         DETECT_PROJECT_VERSION_NAME: ${{ github.ref_name }}
-        DETECT_CODE_LOCATION_NAME: "${{ github.event.repository.name || 'ardupilot' }}}-${{ github.head_ref || github.ref_name }}"
-	    ## External Issues Parameters
-        #
-        # Uncomment environment variable below to create an issue for each scan finding
-        # Defaults to false.
-        # BRIDGE_BLACKDUCKSCA_EXTERNALISSUES_CREATE: true
-        #
-        # Uncomment environment variable below to filter issue creation by severity
-        # Defaults to Critical,High
-        # BRIDGE_BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES: 'Critical,High'
-        #
-        # Uncomment environment variable below to limit the number of issues created from
-        # scan findings, Default limit is 10.
-        # BRIDGE_BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT: 10
-        #
-        # Uncomment environment variable below to group sca issues by vulnerabilities of a
-        # component version pair. Default is true.
-        # BRIDGE_BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES: true
-        #
-        ##
+        DETECT_CODE_LOCATION_NAME: ${{ github.event.repository.name || 'ardupilot' }}}-${{ github.head_ref || github.ref_name }}
       run: |
         curl -fLsS -o bridge.zip ${{ vars.BRIDGECLI_LINUX64 }} && unzip -qo -d ${{ runner.temp }} bridge.zip && rm -f bridge.zip
         ${{ runner.temp }}/bridge-cli-bundle-linux64/bridge-cli --stage blackducksca \
@@ -55,7 +36,7 @@ jobs:
       env:
         DETECT_PROJECT_NAME: ${{ github.event.repository.name }}
         DETECT_PROJECT_VERSION_NAME: ${{ github.base_ref }}
-        DETECT_CODE_LOCATION_NAME: ${{ github.event.repository.name }}-${{ github.base_ref }}
+        DETECT_CODE_LOCATION_NAME: ${{ github.event.repository.name || 'ardupilot' }}}-${{ github.head_ref || github.ref_name }}
       run: |
         curl -fLsS -o bridge.zip ${{ vars.BRIDGECLI_LINUX64 }} && unzip -qo -d ${{ runner.temp }} bridge.zip && rm -f bridge.zip
         ${{ runner.temp }}/bridge-cli-bundle-linux64/bridge-cli --stage blackducksca \
